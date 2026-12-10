@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Mars Diary — свежие фотографии марсоходов NASA Curiosity и Perseverance. Дата, сол, камера и листание снимков."
+    />
+    <title>Mars Diary — фотографии марсоходов NASA</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <div class="loadline" id="loadline" hidden aria-hidden="true"></div>
+
+      <header class="masthead">
+        <a class="brand" href="./" aria-label="Mars Diary — на главную">Mars Diary</a>
+        <div class="rover-switch" role="group" aria-label="Выбор марсохода">
+          <button type="button" data-rover="curiosity" aria-pressed="true">Curiosity</button>
+          <button type="button" data-rover="perseverance" aria-pressed="false">
+            Perseverance
+          </button>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Управление галереей">
+        <div class="field">
+          <label for="date">Дата съёмки</label>
+          <input id="date" type="date" autocomplete="off" />
+        </div>
+
+        <div class="day-controls" role="group" aria-label="Переход по дням">
+          <button id="prev-day" class="btn" type="button">← Предыдущий день</button>
+          <button id="next-day" class="btn" type="button">Следующий день →</button>
+          <button id="latest-day" class="btn" type="button">Последний день</button>
+        </div>
+
+        <div class="field field-camera">
+          <label for="camera">Камера</label>
+          <select id="camera">
+            <option value="all">Все камеры</option>
+          </select>
+        </div>
+      </section>
+
+      <main class="gallery" aria-label="Галерея снимков">
+        <div
+          class="stage"
+          id="stage"
+          role="region"
+          aria-roledescription="карусель"
+          aria-label="Фотография марсохода"
+          aria-busy="true"
+        >
+          <img class="photo-layer" id="photo-a" alt="" decoding="async" hidden />
+          <img class="photo-layer" id="photo-b" alt="" decoding="async" hidden />
+
+          <div class="stage-message" id="stage-message" role="status" aria-live="polite">
+            <p id="stage-text">Загрузка снимков…</p>
+            <button id="retry" class="btn" type="button" hidden>Повторить</button>
+          </div>
+
+          <button
+            class="stage-arrow stage-arrow-prev"
+            id="prev-photo"
+            type="button"
+            aria-label="Предыдущее фото"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M15 5 8 12l7 7" />
+            </svg>
+          </button>
+          <button
+            class="stage-arrow stage-arrow-next"
+            id="next-photo"
+            type="button"
+            aria-label="Следующее фото"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m9 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="caption" id="caption" aria-live="polite">
+          <span id="caption-main"></span>
+          <span id="caption-meta"></span>
+        </div>
+
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+
+        <div class="thumbs" id="thumbs" role="group" aria-label="Миниатюры снимков"></div>
+      </main>
+
+      <footer class="footer">
+        <span>NASA / JPL-Caltech · Raw Images</span>
+        <span>
+          Неофициальные ленты NASA ·
+          <a href="https://mars.nasa.gov/raw_images/" target="_blank" rel="noreferrer noopener">
+            mars.nasa.gov
+          </a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>
